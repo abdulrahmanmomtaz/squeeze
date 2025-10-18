@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Now | Squeeze</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background: #fffaf5;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: #ff914d;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+
+        .back-home {
+            background: #fff;
+            color: #ff914d;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .back-home:hover {
+            background: #ffbb75;
+            color: #fff;
+        }
+
+        /* Main layout */
+        .order-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            padding: 50px 40px;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .order-form,
+        .menu-preview {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            flex: 1 1 350px;
+            max-width: 450px;
+            transition: 0.3s;
+        }
+
+        h2 {
+            color: #ff914d;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 22px;
+        }
+
+        form label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #444;
+            font-size: 15px;
+        }
+
+        form input,
+        form select,
+        form textarea {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            transition: border 0.2s;
+        }
+
+        form input:focus,
+        form select:focus,
+        form textarea:focus {
+            outline: none;
+            border: 1px solid #ff914d;
+        }
+
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .payment-options label {
+            font-weight: normal;
+            font-size: 14px;
+        }
+
+        .card-details {
+            display: none;
+            background: #fffaf0;
+            border: 1px solid #ffd8a8;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        form button {
+            width: 100%;
+            background: #ff914d;
+            border: none;
+            color: #fff;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        form button:hover {
+            background: #ffb86b;
+        }
+
+        /* Menu preview */
+        .menu-preview ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .menu-preview li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .order-container {
+                padding: 30px 20px;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+
+            .order-form,
+            .menu-preview {
+                width: 90%;
+                max-width: 500px;
+            }
+
+            form input,
+            form select,
+            form textarea {
+                font-size: 14px;
+            }
+
+            form button {
+                font-size: 15px;
+                padding: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h2 {
+                font-size: 20px;
+            }
+
+            form label {
+                font-size: 14px;
+            }
+
+            .back-home {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Squeeze</h1>
+        <button class="back-home" onclick="goHome()">🏠 Home</button>
+    </header>
+
+    <div class="order-container">
+        <div class="order-form">
+            <h2>Order Your Juice Now 🍹</h2>
+            <form id="orderForm">
+                <label>Full Name:</label>
+                <input type="text" placeholder="Enter your name" required>
+
+                <label>Phone Number:</label>
+                <input type="tel" placeholder="Enter your phone" required>
+
+                <label>Select Juice:</label>
+                <select required>
+                    <option value="">-- Choose your juice --</option>
+                    <option>Mango</option>
+                    <option>Strawberry</option>
+                    <option>Kiwi</option>
+                    <option>Guava</option>
+                    <option>Orange</option>
+                </select>
+
+                <label>Choose Offer (optional):</label>
+                <select>
+                    <option value="">-- No Offer --</option>
+                    <option>Buy 1 Get 1 Free</option>
+                    <option>Summer Deal - 20% Off</option>
+                    <option>Happy Hour - Free Topping</option>
+                </select>
+
+                <label>Payment Method:</label>
+                <div class="payment-options">
+                    <label><input type="radio" name="payment" value="Cash" required> Cash on Delivery</label>
+                    <label><input type="radio" name="payment" value="Card"> Credit / Debit Card</label>
+                    <label><input type="radio" name="payment" value="Wallet"> Mobile Wallet</label>
+                </div>
+
+                <!-- Credit Card Details -->
+                <div class="card-details" id="cardDetails">
+                    <label>Card Number:</label>
+                    <input type="text" placeholder="1234 5678 9012 3456" maxlength="16">
+                    <label>Expiry Date:</label>
+                    <input type="text" placeholder="MM/YY" maxlength="5">
+                    <label>CVV:</label>
+                    <input type="password" placeholder="***" maxlength="3">
+                </div>
+
+                <!-- Mobile Wallet Details -->
+                <div class="card-details" id="walletDetails">
+                    <label>Wallet Number:</label>
+                    <input type="text" placeholder="Enter your wallet number" maxlength="15">
+                    <label>Transaction Code:</label>
+                    <input type="text" placeholder="Enter transfer code (if available)">
+                </div>
+
+                <label>Additional Notes:</label>
+                <textarea rows="3" placeholder="e.g. No sugar, extra ice..."></textarea>
+
+                <button type="submit">Confirm Order ✅</button>
+            </form>
+        </div>
+
+        <div class="menu-preview">
+            <h2>Popular Juices</h2>
+            <ul>
+                <li><span>🍓 Strawberry</span><span>25P.E</span></li>
+                <li><span>🥭 Mango</span><span>10P.E</span></li>
+                <li><span>🍊 Orange</span><span>25P.E</span></li>
+                <li><span>🍍 Pineapple</span><span>35P.E</span></li>
+                <li><span>🥥 Fruit Cocktail</span><span>30P.E</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function goHome() {
+            window.location.href = "index.html";
+        }
+
+        const paymentOptions = document.querySelectorAll('input[name="payment"]');
+        const cardDetails = document.getElementById('cardDetails');
+        const walletDetails = document.getElementById('walletDetails');
+
+        paymentOptions.forEach(option => {
+            option.addEventListener('change', () => {
+                if (option.value === 'Card') {
+                    cardDetails.style.display = 'block';
+                    walletDetails.style.display = 'none';
+                } else if (option.value === 'Wallet') {
+                    walletDetails.style.display = 'block';
+                    cardDetails.style.display = 'none';
+                } else {
+                    cardDetails.style.display = 'none';
+                    walletDetails.style.display = 'none';
+                }
+            });
+        });
+
+        document.getElementById("orderForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            alert("Your order has been successfully submitted! 🍹");
+            window.location.href = "index.html";
+        });
+    </script>
+</body>
+
+</html>
